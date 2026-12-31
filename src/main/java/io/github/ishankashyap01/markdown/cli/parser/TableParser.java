@@ -31,8 +31,8 @@ class TableParser
         int columnSize = -1;
         while(scanner.hasNextLine())
         {
-            line = scanner.nextLine();
-            if(line.isBlank())
+            line = scanner.nextLine().trim();
+            if(line.isEmpty())
             {
                 break;
             }
