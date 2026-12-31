@@ -25,6 +25,28 @@ class TableParser
      */
     String[][] parseTable(String separator)
     {
-        return null;
+        LinkedList<String[]> table = new LinkedList<>();
+        String line;
+        String[] row;
+        int columnSize = -1;
+        while(scanner.hasNextLine())
+        {
+            line = scanner.nextLine();
+            if(line.isBlank())
+            {
+                break;
+            }
+            row = line.split(separator);
+            if(columnSize == -1)
+            {
+                columnSize = row.length;
+            }
+            else if(row.length != columnSize)
+            {
+                throw new JaggedArrayException();
+            }
+            table.add(row);
+        }
+        return table.toArray(new String[0][]);
     }
 }
