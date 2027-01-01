@@ -21,7 +21,7 @@ public class MainCommand
     @Option(
         names = {"-v", "--version"},
         versionHelp = true,
-        description = "Print version information and exit."
+        description = "Print version information"
     )
     private boolean versionRequested;
     /**
@@ -32,7 +32,7 @@ public class MainCommand
     @Option(
         names = {"-h", "--help"},
         usageHelp = true,
-        description = "Show this help message and exit."
+        description = "Show this help message"
     )
     private boolean helpRequested;
 }
