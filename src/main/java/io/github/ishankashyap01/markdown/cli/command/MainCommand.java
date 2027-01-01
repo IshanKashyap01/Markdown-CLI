@@ -1,12 +1,7 @@
 package io.github.ishankashyap01.markdown.cli.command;
 
 import picocli.CommandLine.Command;
-import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Option;
-import picocli.CommandLine.ParameterException;
-import picocli.CommandLine.Spec;
-
-import java.util.concurrent.Callable;
 
 /**
  * Represents the main command of the Markdown CLI.
@@ -15,9 +10,9 @@ import java.util.concurrent.Callable;
     name = "md",
     version = "0.0.1",
     description = "A command line tool for generating markdown syntax",
-    subcommandsRepeatable = false
+    subcommands = {ImageCommand.class}
 )
-public class MainCommand implements Callable<Integer>
+public class MainCommand
 {
     /**
      * This exists because picocli's version shorthand is `-V` for some
@@ -40,16 +35,4 @@ public class MainCommand implements Callable<Integer>
         description = "Show this help message and exit."
     )
     private boolean helpRequested;
-
-    @Spec
-    private CommandSpec spec;
-
-    @Override
-    public Integer call()
-    {
-        throw new ParameterException(
-            spec.commandLine(),
-            "Missing required subcommand"
-        );
-    }
 }
