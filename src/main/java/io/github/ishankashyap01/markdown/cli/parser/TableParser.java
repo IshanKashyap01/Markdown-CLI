@@ -6,9 +6,8 @@ import java.util.Scanner;
 import io.github.ishankashyap01.markdown.cli.exception.JaggedArrayException;
 /**
  * Parses the user input into a table
- * TableParser
  */
-class TableParser
+public class TableParser
 {
     private final Scanner scanner;
 
@@ -23,7 +22,7 @@ class TableParser
      * @throws {@link JaggedArrayException} if a row is not the same size as
      * the header
      */
-    String[][] parseTable(String separator)
+    public String[][] parseTable(String separator)
     {
         LinkedList<String[]> table = new LinkedList<>();
         String line;
