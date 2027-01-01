@@ -1,0 +1,116 @@
+<project 
+    xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+>
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- Parent GAV -->
+
+    <parent>
+        <groupId>io.github.ishankashyap01</groupId>
+        <artifactId>super-parent-pom</artifactId>
+        <version>1.0.1</version>
+    </parent>
+
+    <!-- Project GAV -->
+
+    <groupId>io.github.ishankashyap01</groupId>
+    <artifactId>markdown-cli</artifactId>
+    <version>1.0.0</version>
+
+    <!-- Project Information -->
+
+    <name>Markdown CLI</name>
+    <description>A command line tool for generating markdown syntax</description>
+    <url>https://github.com/IshanKashyap01/Markdown-CLI</url>
+
+    <scm>
+        <connection>scm:git:https://github.com/IshanKashyap01/Markdown-CLI</connection>
+        <developerConnection>scm:git:git@github.com:IshanKashyap01/Markdown-CLI</developerConnection>
+        <url>https://github.com/IshanKashyap01/Markdown-CLI</url>
+    </scm>
+
+    <!-- Properties -->
+    
+    <properties>
+        <!-- Compile to Java 21 -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- Mark the main class for the fat jar -->
+        <main.class>io.github.ishankashyap01.markdown.cli.Main</main.class>
+    </properties>
+
+    <!-- Plugin Management and Build plugins -->
+
+    <build>
+        <pluginManagement>
+            <plugins>
+            <!-- To ensure the build doesn't fail because of missing/invalid javadoc -->
+                <plugin>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <configuration>
+                        <doclint>none</doclint>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <!-- Annotation processor for Picocli -->
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>info.picocli</groupId>
+                            <artifactId>picocli-codegen</artifactId>
+                            <version>4.7.7</version>
+                        </path>
+                    </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-Aproject=${project.groupId}/${project.artifactId}</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <!-- Build a fat jar with dependencies -->
+            <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- External dependencies -->
+
+    <dependencies>
+        <!-- Markdown syntax generator library -->
+        <dependency>
+            <groupId>io.github.ishankashyap01</groupId>
+            <artifactId>markdown-syntax-generator</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <!-- JUnit 6 for testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Picocli for CLI -->
+        <dependency>
+            <groupId>info.picocli</groupId>
+            <artifactId>picocli</artifactId>
+            <version>4.7.7</version>
+        </dependency>
+    </dependencies>
+
+    <!-- Project reports -->
+
+    <reporting>
+        <plugins>
+            <!-- Add javadocs to reports -->
+            <plugin>
+                <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </reporting>
+
+</project>
